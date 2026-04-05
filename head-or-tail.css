@@ -1,0 +1,85 @@
+body{
+    background-color: #328eff8c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h1{
+    color: rgb(0, 0, 98);
+}
+.head-tail-frame{
+    background-color: rgb(255, 255, 255);
+    border-radius: 30px;
+    padding: 40px;
+}
+
+.coin-pic{
+    display: flex;
+    justify-content: space-between;
+}
+
+img{
+    width: 300px;
+    height: 260px;
+    object-fit: cover;
+}
+
+.flip-result p{
+        font-size: 23px;
+    }
+
+.flip-result{
+    display: flex;
+    justify-content: space-around;
+}
+
+.click-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+button{
+    padding: 15px;
+    border: none;
+    background-color: rgba(129, 175, 255, 0.842);
+    color: black;
+    font-size: large;
+    border-radius: 20px;
+    box-shadow: -5px 4px 5px rgba(2, 2, 2, 0.338);
+}
+
+button:hover{
+    background-color: rgba(20, 46, 92, 0.904);
+    transform: scale(1.01);
+    color: white;
+    transition: all 0.3s;
+}
+
+button:active{
+    transform: scale(0.98);
+    transition: all 0.2s;
+}
+
+@media screen and (max-width: 426px){
+    img{
+        width: 100px;
+        height: 75px;
+    }
+    h1{
+        font-size: 19px;
+    }
+
+    button{
+        font-size: 12px;
+        padding: 12px;
+    }
+
+    .flip-result p{
+        font-size: 16px;
+    }
+}
