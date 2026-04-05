@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head or Tails</title>
+    <style>
+
+        body{
+            background-color: #328eff8c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .head-tail-frame{
+            background-color: rgb(255, 255, 255);
+            border-radius: 30px;
+            padding: 40px;
+        }
+
+        img{
+            width: 200px;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .flip-result{
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .click-button{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        button{
+            padding: 15px;
+            border: none;
+            background-color: rgba(129, 175, 255, 0.842);
+            color: white;
+            font-size: large;
+            border-radius: 20px;
+            box-shadow: -5px 4px 5px rgba(2, 2, 2, 0.338);
+        }
+
+        button:hover{
+            background-color: rgba(129, 175, 255, 0.904);
+            transform: scale(1.01);
+            transition: all 0.2s;
+        }
+
+        button:active{
+            transform: scale(0.98);
+            transition: all 0.2s;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="head-tail-frame">
+        <h1>ခေါင်းလား ပန်းလား</h1>
+
+        <div class="flip-result">
+            <p>ခေါင်း <span id="heads"> </span></p>
+            <p>ပန်း <span id="tails"> </span></p>
+        </div>
+
+        <div class="coin-pic">
+            <img src="Pic/headResize.png" alt="Head of coin">
+            <img src="Pic/tailsResize.png" alt="Tails of coin">
+        </div>
+
+        <audio id="clickSound" src="Pic/freesound_community-coin-flip-88793.mp3"></audio>
+        <div class="click-button">
+            <button onclick="result()">ဒင်္ဂါးပြား လှည့်ပါ</button>
+        </div>
+
+        
+
+    </div>
+
+    <script>
+        document.querySelector('button').addEventListener('click', e => {
+            document.querySelector('#clickSound').play();
+        })
+
+        let headCount = 0; tailCount = 0;
+        
+
+        function result() {
+            let randomNum = Math.random();
+            if (randomNum < 0.5) {
+                headCount++;
+                document.querySelector('#heads').textContent = headCount ;
+            } else {
+                tailCount++;
+                document.querySelector('#tails').textContent = tailCount;
+            }
+        }
+        
+    </script>
+</body>
+</html>
